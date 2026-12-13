@@ -141,7 +141,8 @@ diagnostic, records backend errors, starts no download, and returns a nonzero
 status when no case received a model answer.
 
 The harness sends engineer facts or a bounded decision question and requests
-temperature zero on `/api/chat`. This improves repeatability but does not guarantee identical
+temperature zero on `/api/chat` with `think` off, as the radio does, so a
+reasoning model is measured on its answer and not on visible reasoning. This improves repeatability but does not guarantee identical
 results across model versions, runtimes, or hardware.
 
 ## Reports

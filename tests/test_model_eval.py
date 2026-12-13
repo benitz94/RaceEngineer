@@ -163,6 +163,7 @@ class ModelEvaluationBackendTests(unittest.TestCase):
         self.assertEqual(payload["options"], {"temperature": 0})
         self.assertEqual(payload["messages"][0]["content"], ENGINEER_PROMPT)
         self.assertNotIn("format", payload)
+        self.assertIs(payload["think"], False)
         self.assertEqual(requests[0][1], 3)
 
     def test_chat_decision_uses_the_decision_model_and_a_label_schema(self):

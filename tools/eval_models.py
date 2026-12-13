@@ -170,6 +170,8 @@ class OllamaBackend(ModelBackend):
             "model": model,
             "messages": _messages(case),
             "stream": False,
+            # Like the radio, measure the answer without the model's visible reasoning.
+            "think": False,
             "options": {"temperature": 0},
         }
         if task in DECISION_TASKS:
