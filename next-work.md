@@ -35,9 +35,12 @@ When Istinto rejects the voice's line, a default line for that event airs at
 once, and the rejection is logged with its reason (for example "invented a
 corner" or "too long") so the cause can be found and fixed later.
 
+The default line airs in all three cases: a rejected line, a model that is
+down, and a missed deadline. Every case is logged with its reason. If the
+speech output itself fails, the radio is still silent.
+
 This changes the 2026-10-27 decision (no canned line on air), so it needs a
-journal entry first. Open point for the owner: does the default line also
-cover a model that is down or misses the deadline, or only a rejected line?
+journal entry first.
 
 Work: journal entry, `docs/DECISION_MODEL.md`, a reason from
 `grounded_or_reject` and the output filters, a rejection log, the default
@@ -110,7 +113,21 @@ answered by each candidate. The owner reads them and chooses the engineer
 that sounds right. The style reference stays private and is never named in
 the repository.
 
-## 8. Istinto on a Jev-style decision model
+## 8. Train the engineer's style (optional)
+
+Soup (Apache-2.0) fine-tunes an existing model on the local GPU and exports it
+to Ollama. Its guide lists models up to about 14B for 16 GB. Use it only after
+the voice model is chosen, because changing the model means training again.
+
+- It teaches how the engineer speaks. Facts still come from telemetry and
+  rules, and the driver's memory stays in the data matrix.
+- Lines the owner approves or corrects in step 7 become the first examples.
+  Write our own examples; do not copy real team-radio transcripts.
+- Keep a trained version only if it beats the original in the evaluation
+  harness and in the owner's judgement.
+- Install it outside the repository, never as a RaceEngineer dependency.
+
+## 9. Istinto on a Jev-style decision model
 
 - Ollama candidates: `tev1:0.8b`, `tev1`, and `nimble`; confirm licences.
 - Kev candidates: Kev-0.8B and Kev-4B (Apache-2.0, open weights, calibrated
@@ -122,23 +139,23 @@ the repository.
 - Measure all of them with `--decision-api systemone`.
 - Then answer `decision.py`'s questions through `/v1/systemone`.
 
-## 9. English as a second engineer language
+## 10. English as a second engineer language
 
 New requirement: journal entry, then English prompt, output filters, and
 evaluation cases.
 
-## 10. Driver speech recognition
+## 11. Driver speech recognition
 
 Whisper large-v3-turbo (MIT) for Italian and English. Waits for the physical
 push-to-talk button (hardware not chosen).
 
-## 11. Combined load benchmark
+## 12. Combined load benchmark
 
 Everything that shares the GPU runs together (voice, Istinto, speech
 recognition, TTS), measuring VRAM, CPU, and the 1, 3, and 6 second deadlines
 (`ROADMAP.md`, phase 4).
 
-## 12. OpenJarvis, outside the race (optional)
+## 13. OpenJarvis, outside the race (optional)
 
 Apache-2.0 local-first agent framework from Stanford. Never in the radio
 path and never a RaceEngineer dependency. Separate install in
