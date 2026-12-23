@@ -16,6 +16,13 @@ from the workstation are recorded here as they arrive.
 - First live engineer line: `qwen3.5:4b` answered in 0.25 s warm and was
   accepted. A cold model missed the 1 s deadline and the radio stayed silent.
 
+## Before every test or race
+
+The owner's programming model (`qwen4:35b-a3b` on Magnitude) shares the GPU.
+Unload it first, then check `nvidia-smi` and `ollama ps`: a busy GPU makes the
+engineer late or silent and falsifies measurements. The startup self-check
+should later detect this and warn the driver.
+
 ## 1. Evaluation harness measures models as the radio uses them
 
 Done: the harness sends `"think": false`, like the radio, so reasoning
@@ -91,6 +98,11 @@ python3 tools/eval_models.py --backend ollama --model NAME \
 Record accuracy and latency p50, p95, and max. Remember that the 16 GB are
 shared with Istinto, speech recognition, and TTS.
 
+Engine comparison: run the same small model on Ollama and on Magnitude
+(Apache-2.0, OpenAI-compatible API) with the same prompts. Its speed claims
+are its own and unverified. RaceEngineer speaks Ollama's API, so an adapter is
+worth writing only if the gain is clear on this GPU.
+
 ## 7. Private style test (owner judges)
 
 About ten race situations, kept in a private file outside the repository,
@@ -100,8 +112,14 @@ the repository.
 
 ## 8. Istinto on a Jev-style decision model
 
-- Confirm licences of `tev1:0.8b`, `tev1`, and `nimble`.
-- Measure them with `--decision-api systemone`.
+- Ollama candidates: `tev1:0.8b`, `tev1`, and `nimble`; confirm licences.
+- Kev candidates: Kev-0.8B and Kev-4B (Apache-2.0, open weights, calibrated
+  probabilities, trainable on our own race questions). Kev runs its own local
+  server with the same `/v1/systemone` format. Kev-9B is not expected to fit
+  beside the voice; Kev-27B does not fit.
+- The harness uses one address for voice and decisions. Add a separate
+  `--decision-url` before measuring Kev.
+- Measure all of them with `--decision-api systemone`.
 - Then answer `decision.py`'s questions through `/v1/systemone`.
 
 ## 9. English as a second engineer language
